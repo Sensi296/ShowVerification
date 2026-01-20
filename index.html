@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome To Inverness</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-dark: #0a1628;
+      --bg-card: rgba(15, 30, 55, 0.85);
+      --border-card: rgba(60, 90, 130, 0.4);
+      --gold: #f5a623;
+      --gold-light: #ffd700;
+      --cyan: #00d4ff;
+      --cyan-dark: #00a8cc;
+      --text-primary: #ffffff;
+      --text-secondary: rgba(180, 195, 220, 0.8);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--bg-dark) 0%, #0f2847 50%, #0a1628 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    body.locked {
+      overflow: hidden;
+    }
+
+    /* Animated Background Grid */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image: 
+        radial-gradient(circle at 1px 1px, rgba(100, 150, 200, 0.15) 1px, transparent 0);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    /* Floating Particles */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--gold-light);
+      border-radius: 50%;
+      opacity: 0;
+      animation: float-particle 8s infinite;
+      box-shadow: 0 0 10px var(--gold), 0 0 20px var(--gold);
+    }
+
+    @keyframes float-particle {
+      0%, 100% {
+        opacity: 0;
+        transform: translateY(100vh) scale(0);
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-100vh) scale(1);
+      }
+    }
+
+    /* Aurora Effect */
+    .aurora {
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: 
+        radial-gradient(ellipse at 20% 50%, rgba(0, 212, 255, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 50%, rgba(245, 166, 35, 0.06) 0%, transparent 50%);
+      animation: aurora-move 15s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes aurora-move {
+      0%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+      }
+      50% {
+        transform: translate(-5%, 5%) rotate(5deg);
+      }
+    }
+
+    /* Main Card */
+    .card {
+      position: relative;
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-card);
+      border-radius: 20px;
+      padding: 48px 56px;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      animation: card-entrance 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+        0 0 80px -20px rgba(0, 212, 255, 0.1);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 21px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.3), transparent 50%, rgba(245, 166, 35, 0.3));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    @keyframes card-entrance {
+      0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Icon Container */
+    .icon-wrapper {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 24px;
+      background: linear-gradient(135deg, rgba(245, 166, 35, 0.2), rgba(245, 166, 35, 0.1));
+      border: 1px solid rgba(245, 166, 35, 0.3);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: icon-pulse 3s ease-in-out infinite;
+    }
+
+    .icon-wrapper::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 20px;
+      background: radial-gradient(circle, rgba(245, 166, 35, 0.3) 0%, transparent 70%);
+      opacity: 0;
+      animation: icon-glow 3s ease-in-out infinite;
+    }
+
+    @keyframes icon-pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+    }
+
+    @keyframes icon-glow {
+      0%, 100% {
+        opacity: 0;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+
+    .icon-wrapper svg {
+      width: 32px;
+      height: 32px;
+      color: var(--gold);
+      filter: drop-shadow(0 0 8px var(--gold));
+    }
+
+    /* Typography */
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    /* Buttons */
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 24px;
+      border: none;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .btn::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: -100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .btn:hover::after {
+      left: 100%;
+    }
+
+    .btn svg {
+      width: 20px;
+      height: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn span {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* VIP Button */
+    .btn-vip {
+      background: linear-gradient(135deg, var(--gold) 0%, #e8941c 100%);
+      color: #1a1a1a;
+      box-shadow: 0 4px 20px -4px rgba(245, 166, 35, 0.5);
+    }
+
+    .btn-vip:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px -4px rgba(245, 166, 35, 0.6);
+    }
+
+    .btn-vip:active {
+      transform: translateY(0);
+    }
+
+    /* Cyan Buttons */
+    .btn-cyan {
+      background: linear-gradient(135deg, var(--cyan) 0%, var(--cyan-dark) 100%);
+      color: #0a1628;
+      box-shadow: 0 4px 20px -4px rgba(0, 212, 255, 0.4);
+    }
+
+    .btn-cyan:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px -4px rgba(0, 212, 255, 0.5);
+    }
+
+    .btn-cyan:active {
+      transform: translateY(0);
+    }
+
+    /* Ripple Effect */
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      transform: scale(0);
+      animation: ripple-animation 0.6s linear;
+      pointer-events: none;
+    }
+
+    @keyframes ripple-animation {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-size: 12px;
+    }
+
+    .footer svg {
+      width: 14px;
+      height: 14px;
+      color: var(--cyan);
+    }
+
+    /* Timer Overlay Styles */
+    .timer-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 22, 40, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timer-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 20px;
+      padding: 48px;
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .timer-text {
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--cyan);
+      margin-bottom: 24px;
+    }
+
+    .progress-bar-container {
+      width: 100%;
+      height: 8px;
+      background: rgba(0, 212, 255, 0.2);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--gold));
+      width: 0%;
+      transition: width 1s linear;
+    }
+
+    .timer-message {
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    /* Hold Overlay Styles */
+    .hold-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 22, 40, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1001;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hold-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 20px;
+      padding: 48px;
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .hold-message {
+      color: var(--text-primary);
+      font-size: 18px;
+      margin-bottom: 32px;
+    }
+
+    .hold-button {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--cyan), var(--cyan-dark));
+      color: #0a1628;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      overflow: visible;
+      margin: 0 auto 32px;
+      display: block;
+      box-shadow: 0 8px 30px -4px rgba(0, 212, 255, 0.5);
+      transition: transform 0.2s;
+    }
+
+    .hold-button:active {
+      transform: scale(0.95);
+    }
+
+    .hold-button-inner {
+      color: var(--gold);
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hold-progress-ring {
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: conic-gradient(
+        var(--gold) 0deg,
+        var(--gold) calc(3.6deg * var(--progress, 0)),
+        rgba(245, 166, 35, 0.2) calc(3.6deg * var(--progress, 0)),
+        rgba(245, 166, 35, 0.2) 360deg
+      );
+      pointer-events: none;
+    }
+
+    .hold-progress-ring::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      background: var(--bg-dark);
+      border-radius: 50%;
+    }
+
+    /* Ad Popup Styles */
+    .ad-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 22, 40, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1002;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ad-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 20px;
+      padding: 48px;
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .ad-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .ad-message {
+      color: var(--text-secondary);
+      font-size: 16px;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .ad-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .ad-btn {
+      padding: 14px 28px;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+
+
+
+
+    .ad-btn-yes {
+      background: linear-gradient(135deg, var(--gold) 0%, #e8941c 100%);
+      color: #1a1a1a;
+      box-shadow: 0 4px 20px -4px rgba(245, 166, 35, 0.5);
+    }
+
+    .ad-btn-yes:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px -4px rgba(245, 166, 35, 0.6);
+    }
+
+    .ad-btn-no {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-primary);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .ad-btn-no:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    /* Loyalty Message Styles */
+    .loyalty-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 22, 40, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1003;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .loyalty-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(245, 166, 35, 0.5);
+      border-radius: 20px;
+      padding: 48px;
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 25px 50px -12px rgba(245, 166, 35, 0.3);
+    }
+
+    .loyalty-icon {
+      font-size: 64px;
+      margin-bottom: 16px;
+    }
+
+    .loyalty-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .loyalty-message {
+      color: var(--text-secondary);
+      font-size: 16px;
+    }
+
+    /* Cruel Message Styles */
+    .cruel-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 22, 40, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1003;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cruel-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 100, 100, 0.5);
+      border-radius: 20px;
+      padding: 48px;
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 25px 50px -12px rgba(255, 100, 100, 0.3);
+    }
+
+    .cruel-icon {
+      font-size: 64px;
+      margin-bottom: 16px;
+    }
+
+    .cruel-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: #ff6b6b;
+      margin-bottom: 12px;
+    }
+
+    .cruel-message {
+      color: var(--text-secondary);
+      font-size: 16px;
+      margin-bottom: 24px;
+    }
+
+    .cruel-close-btn {
+      padding: 14px 32px;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--cyan) 0%, var(--cyan-dark) 100%);
+      color: #0a1628;
+      box-shadow: 0 4px 20px -4px rgba(0, 212, 255, 0.4);
+      transition: all 0.3s;
+    }
+
+    .cruel-close-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px -4px rgba(0, 212, 255, 0.5);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .card {
+        margin: 20px;
+        padding: 36px 28px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .hold-button {
+        width: 160px;
+        height: 160px;
+        font-size: 16px;
+      }
+
+      .ad-buttons {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="aurora"></div>
+  <div class="particles" id="particles"></div>
+
+  <div class="card">
+    <div class="icon-wrapper">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <h1>Welcome To Inverness</h1>
+    <p class="subtitle">Support the developer by purchasing VIP, or<br>complete verification to access the free version</p>
+
+    <div class="buttons">
+      <button class="btn btn-vip" onclick="handleClick('vip')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 3h12l4 6-10 13L2 9z"/>
+          <path d="M12 22V9"/>
+          <path d="M2 9h20"/>
+        </svg>
+        <span>Buy VIP</span>
+      </button>
+
+      <button class="btn btn-cyan" onclick="handleClick('verify')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <polyline points="9 12 11 14 15 10"/>
+        </svg>
+        <span>Verification</span>
+      </button>
+
+      <button class="btn btn-cyan" onclick="handleClick('support')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+          <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+        </svg>
+        <span>Support</span>
+      </button>
+    </div>
+
+    <div class="footer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+      <span>Secure & Trusted Platform</span>
+    </div>
+  </div>
+
+  <!-- Timer Overlay -->
+  <div class="timer-overlay" id="timerOverlay">
+    <div class="timer-card">
+      <div class="timer-text" id="countdownText">60s</div>
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <p class="timer-message">Please wait while we verify your request...</p>
+    </div>
+  </div>
+
+  <!-- Hold Button Overlay -->
+  <div class="hold-overlay" id="holdOverlay">
+    <div class="hold-card">
+      <p class="hold-message" id="holdMessage">Hold the button for <b>3 seconds</b> to continue.</p>
+      <button class="hold-button" id="holdBtn">
+        <div class="hold-progress-ring" id="holdRing"></div>
+        <div class="hold-button-inner">
+          HOLD
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- Ad Popup Overlay -->
+  <div class="ad-overlay" id="adOverlay">
+    <div class="ad-card">
+      <div class="ad-title">🎬 Support Us!</div>
+      <p class="ad-message">Want to watch some ads to support Inverness?<br>It really helps us keep the platform running! 💪</p>
+      <div class="ad-buttons">
+        <button class="ad-btn ad-btn-yes" onclick="handleAdResponse(true)">Yes, Sure! 👍</button>
+        <button class="ad-btn ad-btn-no" onclick="handleAdResponse(false)">No Thanks 👎</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loyalty Message Overlay -->
+  <div class="loyalty-overlay" id="loyaltyOverlay">
+    <div class="loyalty-card">
+      <div class="loyalty-icon">🏆</div>
+      <div class="loyalty-title">You Are soo Loyal 🙃! Maybe We will show ad next time </div>
+      <p class="loyalty-message">Thank you for supporting Inverness! ❤️</p>
+    </div>
+  </div>
+
+  <!-- Cruel Message Overlay -->
+  <div class="cruel-overlay" id="cruelOverlay">
+    <div class="cruel-card" id="cruelCard">
+      <div class="cruel-icon">😢</div>
+      <div class="cruel-title">Very Cruel Bro!</div>
+      <p class="cruel-message" id="cruelMessage">You don't want to help us? That's harsh! 💔</p>
+      <button class="cruel-close-btn" id="cruelCloseBtn">Close</button>
+    </div>
+  </div>
+
+
+
+  
+  <script>
+    const SUPPORT_LINK = 'https://t.me/+EkOLO9E8Oc45YTdl';
+    const FINAL_LINK = 'https://sensi296.github.io/LastStage/';
+
+    // --- Countdown State ---
+    let totalSeconds = 60;
+    let remaining = 60;
+    let timerInterval = null;
+
+    // --- Random Checks State ---
+    let checkpoints = [];
+    let nextCheckpointIndex = 0;
+    let adCheckpoints = [];
+    let nextAdCheckpointIndex = 0;
+
+    function startSupportFlow(e) {
+      e.preventDefault();
+
+      remaining = totalSeconds;
+      nextCheckpointIndex = 0;
+      nextAdCheckpointIndex = 0;
+
+      const minChecks = 4;
+      const maxChecks = 8;
+      const checksPlanned = randInt(minChecks, maxChecks);
+
+      checkpoints = generateSpacedRandomCheckpoints(checksPlanned, 8, 55);
+      checkpoints.sort((a, b) => b - a);
+
+      // Generate 1-2 ad popup checkpoints
+      const adChecksPlanned = randInt(2, 4);
+      adCheckpoints = generateSpacedRandomCheckpoints(adChecksPlanned, 15, 50);
+      adCheckpoints.sort((a, b) => b - a);
+
+      document.getElementById("timerOverlay").style.display = "flex";
+      document.body.classList.add("locked");
+
+      updateTimerUI();
+      startCountdown();
+    }
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function generateSpacedRandomCheckpoints(count, minRemaining, maxRemaining) {
+      const picks = [];
+      const minGap = 5;
+
+      let attempts = 0;
+      while (picks.length < count && attempts < 1000) {
+        attempts++;
+        const value = randInt(minRemaining, maxRemaining);
+
+        const ok = picks.every(v => Math.abs(v - value) >= minGap);
+        if (ok) picks.push(value);
+      }
+
+      while (picks.length < count) {
+        picks.push(randInt(minRemaining, maxRemaining));
+      }
+
+      return picks;
+    }
+
+    function updateTimerUI() {
+      const countdownText = document.getElementById("countdownText");
+      const progressBar = document.getElementById("progressBar");
+
+      countdownText.textContent = remaining + "s";
+      const progress = ((totalSeconds - remaining) / totalSeconds) * 100;
+      progressBar.style.width = progress + "%";
+    }
+
+    function startCountdown() {
+      stopCountdown();
+
+      timerInterval = setInterval(() => {
+        if (shouldTriggerAdCheckpoint()) {
+          pauseCountdownForAd();
+          return;
+        }
+
+        if (shouldTriggerCheckpoint()) {
+          pauseCountdownForHold();
+          return;
+        }
+
+        remaining--;
+        updateTimerUI();
+
+        if (remaining <= 0) {
+          stopCountdown();
+          window.location.href = FINAL_LINK;
+        }
+      }, 1000);
+    }
+
+    function stopCountdown() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function shouldTriggerCheckpoint() {
+      if (nextCheckpointIndex >= checkpoints.length) return false;
+      return remaining === checkpoints[nextCheckpointIndex];
+    }
+
+    function shouldTriggerAdCheckpoint() {
+      if (nextAdCheckpointIndex >= adCheckpoints.length) return false;
+      return remaining === adCheckpoints[nextAdCheckpointIndex];
+    }
+
+    function pauseCountdownForAd() {
+      stopCountdown();
+      nextAdCheckpointIndex++;
+      showAdPopup();
+    }
+
+    function pauseCountdownForHold() {
+      stopCountdown();
+      nextCheckpointIndex++;
+      showRandomHoldOverlay();
+    }
+
+    function showRandomHoldOverlay() {
+      const holdOverlay = document.getElementById("holdOverlay");
+      const holdRing = document.getElementById("holdRing");
+      const holdBtn = document.getElementById("holdBtn");
+      const holdMessage = document.getElementById("holdMessage");
+
+      const messages = [
+        "Hold the button for <b>3 seconds</b> to continue.",
+        "Security check: hold for <b>3 seconds</b>.",
+        "Almost done. Press & hold for <b>3 seconds</b>.",
+        "Quick verify: hold the button for <b>3 seconds</b>."
+      ];
+      holdMessage.innerHTML = messages[Math.floor(Math.random() * messages.length)];
+
+      holdRing.style.setProperty('--progress', '0');
+      holdOverlay.style.display = "flex";
+
+      const freshBtn = holdBtn.cloneNode(true);
+      holdBtn.parentNode.replaceChild(freshBtn, holdBtn);
+
+      const freshRing = document.getElementById("holdRing");
+
+      const requiredHoldMs = 3000;
+      const tickMs = 50;
+      const steps = requiredHoldMs / tickMs;
+
+      let holding = false;
+      let holdProgress = 0;
+      let holdInterval = null;
+
+      function resetHold() {
+        holding = false;
+        holdProgress = 0;
+        freshRing.style.setProperty('--progress', '0');
+        if (holdInterval) clearInterval(holdInterval);
+        holdInterval = null;
+      }
+
+      function startHold() {
+        if (holding) return;
+        holding = true;
+
+        holdInterval = setInterval(() => {
+          holdProgress++;
+          const percent = Math.min((holdProgress / steps) * 100, 100);
+          freshRing.style.setProperty('--progress', percent.toFixed(1));
+
+          if (percent >= 100) {
+            clearInterval(holdInterval);
+            holdInterval = null;
+
+            holdOverlay.style.display = "none";
+            resetHold();
+            startCountdown();
+          }
+        }, tickMs);
+      }
+
+      function stopHold() {
+        if (!holding) return;
+        
+        // Reset timer to 60 seconds when button is released before completing
+        if (holdProgress < steps) {
+          remaining = totalSeconds;
+          updateTimerUI();
+        }
+        
+        resetHold();
+      }
+
+      freshBtn.addEventListener("mousedown", (e) => { e.preventDefault(); startHold(); });
+      freshBtn.addEventListener("mouseup", stopHold);
+      freshBtn.addEventListener("mouseleave", stopHold);
+
+      freshBtn.addEventListener("touchstart", (e) => { e.preventDefault(); startHold(); }, { passive: false });
+      freshBtn.addEventListener("touchend", stopHold);
+      freshBtn.addEventListener("touchcancel", stopHold);
+
+      resetHold();
+    }
+
+    // Ad Popup Functions
+    function showAdPopup() {
+      const adOverlay = document.getElementById("adOverlay");
+      adOverlay.style.display = "flex";
+    }
+
+    function handleAdResponse(watchAd) {
+      const adOverlay = document.getElementById("adOverlay");
+      
+      if (watchAd) {
+        // User wants to watch ad - show loyalty message
+        showLoyaltyMessage();
+      } else {
+        // User said no - show cruel message and add penalty popups
+        showCruelMessage();
+      }
+      
+      adOverlay.style.display = "none";
+    }
+
+    function showLoyaltyMessage() {
+      const loyaltyOverlay = document.getElementById("loyaltyOverlay");
+      loyaltyOverlay.style.display = "flex";
+      
+      setTimeout(() => {
+        loyaltyOverlay.style.display = "none";
+        startCountdown();
+      }, 2000);
+    }
+
+    function showCruelMessage() {
+      const cruelOverlay = document.getElementById("cruelOverlay");
+      const cruelCard = document.getElementById("cruelCard");
+      let closeAttempts = 0;
+      const maxAttempts = randInt(2, 3);
+      
+      cruelOverlay.style.display = "flex";
+      
+      const closeBtn = document.getElementById("cruelCloseBtn");
+      const newCloseBtn = closeBtn.cloneNode(true);
+      closeBtn.parentNode.replaceChild(newCloseBtn, closeBtn);
+      
+      newCloseBtn.addEventListener("click", function() {
+        closeAttempts++;
+        
+        if (closeAttempts < maxAttempts) {
+          // Shake animation
+          cruelCard.style.animation = "shake 0.5s";
+          setTimeout(() => {
+            cruelCard.style.animation = "";
+          }, 500);
+          
+          // Change message
+          const messages = [
+            "Really? You don't want to help us? 😢",
+            "Come on, just one more try! 🥺",
+            "Fine, but you're missing out! 😤"
+          ];
+          document.getElementById("cruelMessage").innerHTML = messages[closeAttempts - 1];
+        } else {
+          // Finally let them close
+          cruelOverlay.style.display = "none";
+          startCountdown();
+        }
+      });
+    }
+
+    // Create floating particles
+    function createParticles() {
+      const container = document.getElementById('particles');
+      const particleCount = 20;
+
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 8 + 's';
+        particle.style.animationDuration = (6 + Math.random() * 4) + 's';
+        
+        const size = 2 + Math.random() * 4;
+        particle.style.width = size + 'px';
+        particle.style.height = size + 'px';
+        
+        if (Math.random() > 0.7) {
+          particle.style.background = '#00d4ff';
+          particle.style.boxShadow = '0 0 10px #00d4ff, 0 0 20px #00d4ff';
+        }
+        
+        container.appendChild(particle);
+      }
+    }
+
+    // Ripple effect on button click
+    function createRipple(event, button) {
+      const ripple = document.createElement('span');
+      ripple.className = 'ripple';
+      
+      const rect = button.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      
+      ripple.style.width = ripple.style.height = size + 'px';
+      ripple.style.left = event.clientX - rect.left - size / 2 + 'px';
+      ripple.style.top = event.clientY - rect.top - size / 2 + 'px';
+      
+      button.appendChild(ripple);
+      
+      setTimeout(() => ripple.remove(), 600);
+    }
+
+    // Handle button clicks
+    function handleClick(action) {
+      const button = event.currentTarget;
+      createRipple(event, button);
+      
+      switch (action) {
+        case 'vip':
+          window.open('https://t.me/Kizenop', '_blank', 'noopener,noreferrer');
+          break;
+
+        case 'verify':
+          startSupportFlow(event);
+          break;
+
+        case 'support':
+          window.open('https://t.me/+EkOLO9E8Oc45YTdl', '_blank', 'noopener,noreferrer');
+          break;
+      }
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      createParticles();
+    });
+  </script>
+</body>
+</html>
